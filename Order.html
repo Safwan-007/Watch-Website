@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Place Your Order - LuxoraTime</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0d0d0d;
+      color: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .order-form {
+      background: #1a1a1a;
+      padding: 30px;
+      border-radius: 12px;
+      width: 360px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.7);
+    }
+
+    h2 {
+      text-align: center;
+      color: #f5c542;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 6px;
+      font-size: 14px;
+      color: #ddd;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      margin-bottom: 15px;
+      background: #2a2a2a;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: 2px solid #f5c542;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #f5c542;
+      color: #121212;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background: #e6b73b;
+    }
+  </style>
+</head>
+<body>
+  <form class="order-form" onsubmit="submitOrder(event)">
+    <h2>Order Details</h2>
+
+    <label for="name">Full Name</label>
+    <input type="text" id="name" required>
+
+    <label for="city">City</label>
+    <select id="city" required>
+      <option value="">Select City</option>
+      <option>Karachi</option>
+      <option>Lahore</option>
+      <option>Islamabad</option>
+      <option>Faisalabad</option>
+      <option>Multan</option>
+      <option>Peshawar</option>
+    </select>
+
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" required placeholder="03xx-xxxxxxx">
+
+    <label for="address">Address</label>
+    <textarea id="address" rows="3" required></textarea>
+
+    <a href="Thank.html"><button type="submit">Confirm Order</button></a>
+  </form>
+
+  <script>
+    function submitOrder(e) {
+      e.preventDefault();
+      // Future: Save data to backend/Firebase
+      window.location.href = "Thank.html"; // Thank you page
+    }
+  </script>
+</body>
+</html>

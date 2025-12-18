@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classic Chronograph</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Products.css">
+</head>
+<body>
+    <div class="overlay" id="overlay"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">Luxora<span>Time</span></div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#products">Collection</a></li>
+                <li><a href="index.html#about">About Us</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon" id="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </div>
+        </header>
+
+        <div class="product-container">
+            <div class="product-image">
+                <img src="./Pics/Classic Chronograph.jpg" alt="Classic Chronograph Watch">
+            </div>
+            <div class="product-details">
+                <h1 class="product-title">Classic Chronograph</h1>
+                <p class="product-price">₨ 69,999</p>
+                <p class="product-description">
+                    Experience precision and elegance with our premium chronograph watch. Crafted with meticulous attention to detail, this timepiece features a sapphire crystal face, genuine leather strap, and water resistance up to 100m. Perfect for both formal occasions and everyday wear.
+                </p>
+                
+                <div class="product-features">
+                    <h3>Features:</h3>
+                    <ul>
+                        <li>Swiss quartz movement with analog display</li>
+                        <li>Stainless steel case with rose gold finish</li>
+                        <li>Genuine leather strap with butterfly clasp</li>
+                        <li>Water resistant up to 100 meters (330 feet)</li>
+                        <li>Luminous hands and markers</li>
+                        <li>Date display window at 3 o'clock</li>
+                    </ul>
+                </div>
+                
+                <div class="quantity-selector">
+                    <label for="quantity">Quantity:</label>
+                    <div class="quantity-buttons">
+                        <button class="quantity-btn" id="decrease">-</button>
+                        <input type="number" class="quantity-input" id="quantity" value="1" min="1" max="10">
+                        <button class="quantity-btn" id="increase">+</button>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <a href="Order.html"><button class="btn btn-buy-now" id="buy-now"><i class="fas fa-bolt"></i> Buy Now</button></a>
+                    <button class="btn btn-add-to-cart" id="add-to-cart"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                </div>
+            </div>
+        </div>
+        
+        
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" id="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div class="cart-items" id="cart-items">
+            <div class="empty-cart-message" id="empty-cart-message">
+                <i class="fas fa-shopping-cart" style="font-size: 40px; margin-bottom: 15px;"></i>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        
+        <div class="cart-summary">
+            <div class="summary-row">
+                <span>Subtotal:</span>
+                <span id="cart-subtotal">₨ 0</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping:</span>
+                <span id="cart-shipping">₨ 0</span>
+            </div>
+            <div class="summary-row total">
+                <span>Total:</span>
+                <span id="cart-total">₨ 0</span>
+            </div>
+        </div>
+        
+        <a href="Order.html"><button class="checkout-btn" id="checkout-btn" disabled>Proceed to Checkout</button></a>
+    </div>
+
+    <script src="Products.js"></script>
+
+</body>
+</html>

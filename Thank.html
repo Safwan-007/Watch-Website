@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You - LuxoraTime</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #000;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Background Watch Image */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('watch-bg.jpg') no-repeat center/cover; /* apni watch image ka naam rakho */
+      opacity: 0.08;  /* halka watermark effect */
+      z-index: 0;
+    }
+
+    /* Card */
+    .card {
+      position: relative;
+      background: rgba(20, 20, 20, 0.7);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      backdrop-filter: blur(12px);
+      padding: 50px 40px;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 650px;
+      width: 90%;
+      box-shadow: 0 0 50px rgba(255,215,0,0.25);
+      animation: fadeIn 1.5s ease;
+      z-index: 2;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Golden Heading */
+    .glow-text {
+      font-size: 56px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #FFD700, #cdaa00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 40px rgba(255,215,0,0.7);
+      margin-bottom: 15px;
+      animation: glowPulse 2s infinite alternate;
+    }
+
+    @keyframes glowPulse {
+      from { text-shadow: 0 0 20px rgba(255,215,0,0.5); }
+      to   { text-shadow: 0 0 50px rgba(255,215,0,0.9); }
+    }
+
+    .username {
+      font-size: 24px;
+      color: #f2f2f2;
+      margin-bottom: 25px;
+      font-style: italic;
+    }
+
+    /* Checkmark */
+    .checkmark {
+      width: 130px;
+      height: 130px;
+      margin-bottom: 25px;
+    }
+    .checkmark circle {
+      stroke: url(#goldGrad);
+      stroke-width: 5;
+      fill: none;
+      stroke-dasharray: 314;
+      stroke-dashoffset: 314;
+      animation: draw-circle 1.2s forwards;
+    }
+    .checkmark path {
+      stroke: #FFD700;
+      stroke-width: 5;
+      fill: none;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: draw-check 1s 1.2s forwards;
+    }
+    @keyframes draw-circle { to { stroke-dashoffset: 0; } }
+    @keyframes draw-check { to { stroke-dashoffset: 0; } }
+
+    /* Text */
+    .sub-text {
+      font-size: 17px;
+      color: #bbb;
+      line-height: 1.6;
+      margin-bottom: 35px;
+    }
+
+    /* Progress Bar */
+    .progress-bar {
+      width: 320px;
+      height: 8px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      margin: 0 auto 15px;
+      overflow: hidden;
+      box-shadow: inset 0 0 8px rgba(255,215,0,0.3);
+    }
+    .progress {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #FFD700, #cdaa00);
+      animation: load 5s linear forwards;
+    }
+    @keyframes load { to { width: 100%; } }
+
+    .redirect-text {
+      color: #888;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- Gradient Def -->
+    <svg width="0" height="0">
+      <defs>
+        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#FFD700; stop-opacity:1"/>
+          <stop offset="100%" style="stop-color:#cdaa00; stop-opacity:1"/>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <!-- Checkmark -->
+    <svg class="checkmark" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="55"/>
+      <path d="M40 65l18 18 30-40"/>
+    </svg>
+
+    <!-- Heading -->
+    <div class="glow-text">Thank You!</div>
+
+    <!-- Username -->
+    <div class="username" id="userName"></div>
+
+    <!-- Subtext -->
+    <p class="sub-text">
+      Your <strong>luxury timepiece</strong> order has been confirmed.  
+      We’ll carefully prepare & ship it soon.  
+      Welcome to the <strong>LuxoraTime</strong> family.
+    </p>
+
+    <!-- Progress -->
+    <div class="progress-bar"><div class="progress"></div></div>
+    <p class="redirect-text">Redirecting to homepage...</p>
+  </div>
+
+  <script>
+    // Get username from URL
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get("name");
+    if(name){
+      document.getElementById("userName").textContent = "Dear " + name + ",";
+    }
+
+    // Redirect after 5 sec
+    setTimeout(() => {
+      window.location.href = "index.html"; 
+    }, 5000);
+  </script>
+</body>
+</html>
